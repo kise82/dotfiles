@@ -1,5 +1,6 @@
 #!/bin/sh
-while ! sv check ../pipewire; do
+while ! sv check ../pipewire > /dev/null; do
+  echo 'sv: pipewire-pulse: waiting for pipewire ...'
   sleep 1
 done
 exec chpst -e "$TURNSTILE_ENV_DIR" pipewire-pulse
