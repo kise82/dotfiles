@@ -1,5 +1,9 @@
 kg() {
-  keegen "${KEYFILE:-$HOME/Documents/main.kf}" | wl-copy
+  local seed repeat
+  IFS= read -r seed || return 1
+  IFS= read -r repeat || return 1
+  [[ "$seed" != "$repeat" ]] && return 1
+  printf "$seed" | keegen "${KEYFILE:-$HOME/Documents/main.kf}" | wl-copy
 }
 
 enc() {
