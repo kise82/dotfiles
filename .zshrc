@@ -2,12 +2,12 @@ kg() {
   local seed repeat
   IFS= read -r seed || return 1
   IFS= read -r repeat || return 1
-  [[ "$seed" != "$repeat" ]] && { printf '' | wl-copy; return 1; }
-  printf "$seed" | keegen "${KEYFILE:-$HOME/Documents/main.kf}" | wl-copy
+  [[ "$seed" != "$repeat" ]] && { printf '\x1B]52;c;\x07'; return 1; }
+  printf "$seed" | keegen "${KEYFILE:-$HOME/Documents/main.kf}"
 }
 
 raw_kg() {
-  keegen "${KEYFILE:-$HOME/Documents/main.kf}" | wl-copy
+  keegen "${KEYFILE:-$HOME/Documents/main.kf}"
 }
 
 enc() {
