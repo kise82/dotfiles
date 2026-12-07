@@ -2,7 +2,7 @@ kg() {
   local seed repeat
   IFS= read -r seed || return 1
   IFS= read -r repeat || return 1
-  [[ "$seed" != "$repeat" ]] && { printf '\x1B]52;c;\x07'; return 1; }
+  [[ "$seed" != "$repeat" ]] && { clear_clipboard; return 1; }
   printf "$seed" | keegen "${KEYFILE:-$HOME/Documents/main.kf}"
 }
 
@@ -22,3 +22,9 @@ alias gh-auth='printf '\''0 kise82 ssh gh-auth'\'' | raw_kg; ssh-add "$HOME/.ssh
 alias gh-sign='printf '\''0 kise82 ssh gh-sign'\'' | raw_kg; ssh-add "$HOME/.ssh/gh-sign"'
 
 [[ -z "$(command -v hx)" ]] && alias hx='helix'
+
+# Utils
+
+clear_clipboard() {
+  printf '\x1B]52;c;\x07'
+}
