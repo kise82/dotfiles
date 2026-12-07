@@ -3,11 +3,11 @@ kg() {
   IFS= read -r seed || return 1
   IFS= read -r repeat || return 1
   [[ "$seed" != "$repeat" ]] && { clear_clipboard; return 1; }
-  printf "$seed" | keegen "${KEYFILE:-$HOME/Documents/main.kf}"
+  { printf "$seed" | keegen "${KEYFILE:-$HOME/Documents/main.kf}"; } || clear_clipboard
 }
 
 raw_kg() {
-  keegen "${KEYFILE:-$HOME/Documents/main.kf}"
+  keegen "${KEYFILE:-$HOME/Documents/main.kf}" || clear_clipboard
 }
 
 enc() {
