@@ -18,8 +18,8 @@ dec() {
   openssl enc -d -aes-256-cbc -iter 12657 -a -pass file:"${SECRET:-$HOME/Documents/secret.key}" -in "$1"
 }
 
-alias gh-auth='printf '\''0 kise82 ssh gh-auth'\'' | raw_kg; ssh-add "$HOME/.ssh/gh-auth"'
-alias gh-sign='printf '\''0 kise82 ssh gh-sign'\'' | raw_kg; ssh-add "$HOME/.ssh/gh-sign"'
+alias gh-auth='printf '\''>SEED_HERE>'\'' | LONG=y raw_kg; ssh-add "$HOME/.ssh/gh-auth"'
+alias gh-sign='printf '\''<SEED_HERE>'\'' | LONG=y raw_kg; ssh-add "$HOME/.ssh/gh-sign"'
 
 [[ -z "$(command -v hx)" ]] && alias hx='helix'
 
